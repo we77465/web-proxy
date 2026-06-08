@@ -1,6 +1,27 @@
 'use client'
 import { useState, useRef, useEffect } from 'react'
-import { marked } from 'marked'
+import { marked, Renderer } from 'marked'
+
+// 自訂 renderer：程式碼區塊加複製按鈕
+const renderer = new Renderer()
+renderer.code = ({ text, lang }) => {
+  const id = `code-${Math.random().toString(36).slice(2, 8)}`
+  const langLabel = lang ? `<span class="code-lang">${lang}</span>` : ''
+  return `
+<div class="code-block">
+  <div class="code-header">
+    ${langLabel}
+    <button class="copy-btn" onclick="
+      navigator.clipboard.writeText(document.getElementById('${id}').innerText).then(() => {
+        this.textContent = '✅ 已複製';
+        setTimeout(() => this.textContent = '📋 複製', 2000);
+      });
+    ">📋 複製</button>
+  </div>
+  <pre><code id="${id}">${text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>
+</div>`
+}
+marked.use({ renderer })
 
 type Message = { role: 'user' | 'assistant'; content: string }
 type Prompt = { id: string; name: string; content: string }
