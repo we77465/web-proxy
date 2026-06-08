@@ -13,9 +13,7 @@ const DEFAULT_PROMPTS: Prompt[] = [
 ]
 
 const MODELS = [
-  { id: 'claude-opus-4-5', name: 'Claude Opus 4.5' },
-  { id: 'claude-sonnet-4-5', name: 'Claude Sonnet 4.5' },
-  { id: 'claude-haiku-4-5', name: 'Claude Haiku 4.5' },
+  { id: 'claude-sonnet-4-6', name: 'Claude Sonnet 4.6' },
 ]
 
 export default function Home() {
@@ -80,18 +78,13 @@ export default function Home() {
       while (true) {
         const { done, value } = await reader.read()
         if (done) break
-        const chunk = decoder.decode(value)
-        const lines = chunk.split('\n')
-        for (const line of lines) {
-          if (line.startsWith('0:"')) {
-            const text = line.slice(3, -1).replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/\\\\/g, '\\')
-            full += text
-            setMessages(prev => { const m = [...prev]; m[m.length-1] = { role: 'assistant', content: full }; return m })
-          } else if (line.length > 0 && !line.startsWith('data:') && !line.startsWith('event:')) {
-            full += line
-            setMessages(prev => { const m = [...prev]; m[m.length-1] = { role: 'assistant', content: full }; return m })
-          }
-        }
+        const text = decoder.decode(value)
+        full += text
+        setMessages(prev => {
+          const m = [...prev]
+          m[m.length - 1] = { role: 'assistant', content: full }
+          return m
+        })
       }
     } catch { setError('連線失敗') }
     setStreaming(false)
