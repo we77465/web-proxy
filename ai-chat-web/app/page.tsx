@@ -34,6 +34,7 @@ const DEFAULT_PROMPTS: Prompt[] = [
 ]
 
 const MODELS = [
+  { id: 'claude-sonnet-4-6', name: 'Claude Sonnet 4.6' },
   { id: 'gpt-5.4-mini', name: 'GPT-5.4 Mini' },
 ]
 
