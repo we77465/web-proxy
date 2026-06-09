@@ -214,6 +214,7 @@ export default function Home() {
         <button onClick={clearChat} className="w-full bg-gray-800 hover:bg-gray-700 rounded-xl py-2 text-sm text-gray-300">
           🗑️ 清除對話
         </button>
+        <p className="text-xs text-gray-600 text-center mt-2">v1.0</p>
       </aside>
 
       {/* 主聊天區 */}
