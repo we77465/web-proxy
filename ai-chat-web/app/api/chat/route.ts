@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 const ALLOWED_EMAIL = 'kenandme87@gmail.com'
-const OPENAI_BASE_URL = 'https://api.openai.com/v1'
+const OPENAI_BASE_URL = process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1'
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY
-const MODEL = 'gpt-5.4-mini'
+const MODEL = process.env.OPENAI_MODEL || 'gpt-5.4-mini'
 
 export async function POST(req: NextRequest) {
   const auth = req.headers.get('authorization') || ''
